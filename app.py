@@ -113,15 +113,19 @@ def load_sign_model():
 def load_hand_landmarker():
     if not os.path.exists(TASK_PATH):
         return None
-    base_options = python.BaseOptions(model_asset_path=TASK_PATH)
-    options = vision.HandLandmarkerOptions(
-        base_options=base_options,
-        num_hands=1,
-        min_hand_detection_confidence=0.5,
-        min_hand_presence_confidence=0.5,
-        min_tracking_confidence=0.5,
-    )
-    return vision.HandLandmarker.create_from_options(options)
+    try:
+        base_options = python.BaseOptions(model_asset_path=TASK_PATH)
+        options = vision.HandLandmarkerOptions(
+            base_options=base_options,
+            num_hands=1,
+            min_hand_detection_confidence=0.5,
+            min_hand_presence_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+        return vision.HandLandmarker.create_from_options(options)
+    except Exception as e:
+        st.warning(f"Cloud Vision Engine note: {e}")
+        return None
 
 
 def extract_features(hand_landmarks):
